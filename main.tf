@@ -6,5 +6,14 @@ resource "azurerm_stream_analytics_managed_private_endpoint" "stream_analytics_m
   stream_analytics_cluster_name = each.value.stream_analytics_cluster_name
   subresource_name              = each.value.subresource_name
   target_resource_id            = each.value.target_resource_id
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+    }
+  }
 }
 
